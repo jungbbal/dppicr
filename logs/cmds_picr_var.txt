@@ -1,0 +1,9 @@
+python3 train_picr.py --seed 0 --film_limit 0.3 --film_T 3.0 --tag _l03T3 > logs/picr_l03T3_s0.log 2>&1
+python3 train_picr.py --seed 0 --film_limit 1.0 --film_T 3.0 --tag _l1T3 > logs/picr_l1T3_s0.log 2>&1
+python3 train_picr.py --seed 0 --film_limit 1.0 --film_T 1.0 --infonce 0 --tag _nonce > logs/picr_nonce_s0.log 2>&1
+python3 train_picr.py --seed 1 --film_limit 0.3 --film_T 3.0 --tag _l03T3 > logs/picr_l03T3_s1.log 2>&1
+python3 train_picr.py --seed 1 --film_limit 1.0 --film_T 3.0 --tag _l1T3 > logs/picr_l1T3_s1.log 2>&1
+python3 train_picr.py --seed 1 --film_limit 1.0 --film_T 1.0 --infonce 0 --tag _nonce > logs/picr_nonce_s1.log 2>&1
+python3 train_picr.py --seed 2 --film_limit 0.3 --film_T 3.0 --tag _l03T3 > logs/picr_l03T3_s2.log 2>&1
+python3 train_picr.py --seed 2 --film_limit 1.0 --film_T 3.0 --tag _l1T3 > logs/picr_l1T3_s2.log 2>&1
+python3 train_picr.py --seed 2 --film_limit 1.0 --film_T 1.0 --infonce 0 --tag _nonce > logs/picr_nonce_s2.log 2>&1

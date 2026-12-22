@@ -1,0 +1,6 @@
+python3 train_dp.py --z picr --inject concat --seed 0 --steps 60000 > logs/dp_picr_concat_s0.log 2>&1
+python3 train_dp.py --z picr --inject film --seed 0 --steps 60000 > logs/dp_picr_film_s0.log 2>&1
+python3 train_dp.py --z picr --inject concat --seed 1 --steps 60000 > logs/dp_picr_concat_s1.log 2>&1
+python3 train_dp.py --z picr --inject film --seed 1 --steps 60000 > logs/dp_picr_film_s1.log 2>&1
+python3 train_dp.py --z picr --inject concat --seed 2 --steps 60000 > logs/dp_picr_concat_s2.log 2>&1
+python3 train_dp.py --z picr --inject film --seed 2 --steps 60000 > logs/dp_picr_film_s2.log 2>&1

@@ -1,0 +1,6 @@
+python3 evaluate.py --policy runs/dp_oracle_concat_s0.pt --zsrc rma_proj --adapter runs/rma_concat_s0.pt --tag rmaproj_concat_s0 > logs/eval_rmaproj_concat_s0.log 2>&1
+python3 evaluate.py --policy runs/dp_oracle_film_s0.pt --zsrc rma_proj --adapter runs/rma_film_s0.pt --tag rmaproj_film_s0 > logs/eval_rmaproj_film_s0.log 2>&1
+python3 evaluate.py --policy runs/dp_oracle_concat_s1.pt --zsrc rma_proj --adapter runs/rma_concat_s1.pt --tag rmaproj_concat_s1 > logs/eval_rmaproj_concat_s1.log 2>&1
+python3 evaluate.py --policy runs/dp_oracle_film_s1.pt --zsrc rma_proj --adapter runs/rma_film_s1.pt --tag rmaproj_film_s1 > logs/eval_rmaproj_film_s1.log 2>&1
+python3 evaluate.py --policy runs/dp_oracle_concat_s2.pt --zsrc rma_proj --adapter runs/rma_concat_s2.pt --tag rmaproj_concat_s2 > logs/eval_rmaproj_concat_s2.log 2>&1
+python3 evaluate.py --policy runs/dp_oracle_film_s2.pt --zsrc rma_proj --adapter runs/rma_film_s2.pt --tag rmaproj_film_s2 > logs/eval_rmaproj_film_s2.log 2>&1

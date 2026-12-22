@@ -1,0 +1,12 @@
+python3 train_dp.py --z none --seed 0 --steps 60000 > logs/dp_none_s0.log 2>&1
+python3 train_dp.py --z oracle --inject concat --seed 0 --steps 60000 > logs/dp_oracle_concat_s0.log 2>&1
+python3 train_dp.py --z oracle --inject film --seed 0 --steps 60000 > logs/dp_oracle_film_s0.log 2>&1
+python3 train_dp.py --arch bc --z none --seed 0 --steps 15000 > logs/bc_none_s0.log 2>&1
+python3 train_dp.py --z none --seed 1 --steps 60000 > logs/dp_none_s1.log 2>&1
+python3 train_dp.py --z oracle --inject concat --seed 1 --steps 60000 > logs/dp_oracle_concat_s1.log 2>&1
+python3 train_dp.py --z oracle --inject film --seed 1 --steps 60000 > logs/dp_oracle_film_s1.log 2>&1
+python3 train_dp.py --arch bc --z none --seed 1 --steps 15000 > logs/bc_none_s1.log 2>&1
+python3 train_dp.py --z none --seed 2 --steps 60000 > logs/dp_none_s2.log 2>&1
+python3 train_dp.py --z oracle --inject concat --seed 2 --steps 60000 > logs/dp_oracle_concat_s2.log 2>&1
+python3 train_dp.py --z oracle --inject film --seed 2 --steps 60000 > logs/dp_oracle_film_s2.log 2>&1
+python3 train_dp.py --arch bc --z none --seed 2 --steps 15000 > logs/bc_none_s2.log 2>&1

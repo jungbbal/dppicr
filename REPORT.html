@@ -419,7 +419,14 @@ python3 picr_variants.py ; python3 analysis.py      # 표/그림
 python3 make_report.py                              # REPORT.html/pdf, deliverable/, zip
 python3 paper_figs.py                               # 논문용 벡터 PDF (figs/paper/), table_main.tex, README
 </code></pre>
-<p>컴퓨트: 본 실험 정책 21 run × 13–40 min, PICR 13 run × 8–30 min, 평가 44 × ~1 min, 벽시계 22:40 → 01:14 (약 7 GPU-h). 추가 실험 정책 12 run + 회귀기 3 run + 평가 24, 09:47 → 11:20.</p><div class="appendix"><h2>부록 A. 방법 상세 (REPORT_methods.md)</h2>
+<p>그림 하나씩: <code>python3 analysis.py --fig {success_mass,modes,mhat,pca,jump}</code>, <code>python3 paper_figs.py --fig {paths_course,success_pca_course}</code>. 모든 체크포인트·평가의 config: <code>python3 dump_configs.py</code> → <code>results/run_configs.md</code>. 코드·데이터·결과: https://github.com/jungbbal/dppicr (README에 그림별 명령, seed, 행별 config).
+컴퓨트: 본 실험 정책 21 run × 13–40 min, PICR 13 run × 8–30 min, 평가 44 × ~1 min, 벽시계 22:40 → 01:14 (약 7 GPU-h). 추가 실험 정책 12 run + 회귀기 3 run + 평가 24, 09:47 → 11:20.</p>
+<h2>8. 생성형 AI 사용 선언</h2>
+<ul>
+<li><strong>도구.</strong> Claude Code (Anthropic의 에이전트형 코딩 CLI), 모델 Claude Fable 5.1. 2026-12-20 ~ 12-22.</li>
+<li><strong>어떻게 썼나.</strong> 사용자가 제안서(연구 질문, 가설, 비교할 행, 게이트, 10 GPU-h 예산)를 정하고 Claude Code에 (1) 실험 설계 문서 작성, (2) 시뮬레이터·전문가·PICR/RMA/DP 학습·평가·분석 코드 작성, (3) 설계대로 실험을 밤새 자율 실행하고 결과 보고서 작성, (4) 사용자가 결정한 추가 실험(InfoNCE-off 정책, 고정 회귀기 정책) 실행과 보고서 갱신, (5) 과제 보고서용 그림·표 생성, (6) 공개 저장소 정리를 지시했다. 변형 선택 규칙과 게이트는 실행 전에 문서로 고정했다(부록 A 마지막 절). 설계와 결과의 판단, 추가 실험 결정, 최종 검토는 사용자가 했다.</li>
+<li><strong>무엇을 만들었나.</strong> <code>EXPERIMENT_DESIGN.md</code>, 저장소의 모든 코드, 이 보고서와 <code>REPORT_methods.md</code>의 본문 초안, 표·그림 생성 코드. 보고서의 모든 수치는 코드가 <code>results/</code>의 JSON에서 계산한 것이고, 과제 보고서 Table 1·2의 모든 셀은 <code>paper_figs.py</code>가 JSON에서 독립적으로 재계산해 <code>tables.md</code>와 대조했다(검증 로그 <code>figs/paper/README.md</code>). AI가 본문에 직접 써넣은 수치는 없다. PICR 코드(cdelan)와 RMA 어댑터(rma_baseline)는 생성형 AI가 아닌 기존 코드를 그대로 썼다.</li>
+</ul><div class="appendix"><h2>부록 A. 방법 상세 (REPORT_methods.md)</h2>
 <h3>Plant and task</h3>
 <ul>
 <li>2-D point mass, m ẍ = u − b ẋ − m g ŷ with g = 9.81, b = 0.5 (known), dt = 0.05 s, exact zero-order-hold discretisation; input saturation |u_i| ≤ 50 N.</li>

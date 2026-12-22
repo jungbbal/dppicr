@@ -103,7 +103,7 @@ def build_bundle(pdf):
 | results_json/ | 모든 수치의 원본: eval_*.json (행×seed), picr*/rma*/rmareg*.json (컨텍스트 추정기), gates_*.json |
 | paper/ | 논문용 벡터 PDF 그림 5장 + table_main.tex + README.md (집계 규칙, seed, 검증 로그). `python3 paper_figs.py`로 재생성 |
 
-코드·체크포인트·데이터는 `2027/dp_picr/` (runs/, data/, logs/)에 그대로 있다. 재현 절차는 REPORT.md §7.
+코드·데이터·평가 결과: https://github.com/jungbbal/dppicr (README에 그림별 명령, seed, 행별 config). 체크포인트(runs/)는 로컬 `2027/dp_picr/`에만 있다. 재현 절차는 REPORT.md §7.
 """
     (OUT / "README.md").write_text(readme)
     zpath = ROOT / f"dp_picr_results_{STAMP}.zip"

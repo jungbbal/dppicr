@@ -1,6 +1,7 @@
 # trained checkpoints (625 MB) and run logs: not tracked; see README for how to regenerate
 runs/
-logs/
+logs/*
+!logs/cmds_*.txt
 __pycache__/
 *.pyc
 # rma_baseline adapter code (colleague's unpublished code): kept local until release is OK'd
