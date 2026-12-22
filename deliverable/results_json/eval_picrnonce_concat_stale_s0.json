@@ -1,0 +1,26 @@
+{
+ "jump": {
+  "n": 100,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 0.798094450619063,
+  "final_err_median": 0.8070344859181788,
+  "final_speed_mean": 2.731178908007139,
+  "collided": 1.0,
+  "side_left": 0.46,
+  "side_right": 0.54,
+  "t_adapt_steps_median": null,
+  "t_adapt_never_frac": 1.0,
+  "mhat_after_jump_mean": 1.2460944652557373,
+  "mhat_before_jump_mean": 1.001554012298584
+ },
+ "_meta": {
+  "policy": "runs/dp_picr_concat_nonce_s0.pt",
+  "zsrc": "picr",
+  "adapter": null,
+  "stale": true,
+  "n": 100,
+  "seed": 777,
+  "params": 2392434
+ }
+}

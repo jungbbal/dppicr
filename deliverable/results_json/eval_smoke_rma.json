@@ -1,0 +1,28 @@
+{
+ "id": {
+  "n": 10,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 67.99810956163107,
+  "final_err_median": 65.77123666547969,
+  "final_speed_mean": 19.290026152402962,
+  "collided": 0.2,
+  "side_left": 0.3,
+  "side_right": 0.1,
+  "mhat": {
+   "spearman": 0.19999999999999998,
+   "slope": 0.16184255480766296,
+   "icpt": 1.0952445268630981,
+   "mae": 0.2354998141527176
+  }
+ },
+ "_meta": {
+  "policy": "runs/dp_oracle_film_smoke_s0.pt",
+  "zsrc": "rma",
+  "adapter": "runs/rma_smoke.pt",
+  "stale": false,
+  "n": 10,
+  "seed": 777,
+  "params": 2395510
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "jump": {
+  "n": 100,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 0.7959738272575028,
+  "final_err_median": 0.8101072411652464,
+  "final_speed_mean": 2.6759542265229856,
+  "collided": 1.0,
+  "side_left": 0.46,
+  "side_right": 0.54,
+  "t_adapt_steps_median": null,
+  "t_adapt_never_frac": 1.0,
+  "mhat_after_jump_mean": 1.199640154838562,
+  "mhat_before_jump_mean": 0.9976099133491516
+ },
+ "_meta": {
+  "policy": "runs/dp_oracle_concat_s1.pt",
+  "zsrc": "rma",
+  "adapter": "runs/rma_concat_s1.pt",
+  "stale": true,
+  "n": 100,
+  "seed": 777,
+  "params": 2392822
+ }
+}

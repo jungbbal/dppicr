@@ -1,0 +1,28 @@
+{
+ "id": {
+  "n": 100,
+  "success": 0.25,
+  "success_loose": 0.48,
+  "final_err_mean": 0.20396717459150474,
+  "final_err_median": 0.12456345301420677,
+  "final_speed_mean": 0.21135721976101313,
+  "collided": 0.04,
+  "side_left": 0.45,
+  "side_right": 0.53,
+  "mhat": {
+   "spearman": 0.9999999999999999,
+   "slope": 1.0,
+   "icpt": -2.4167630119364958e-09,
+   "mae": 7.212162245195941e-08
+  }
+ },
+ "_meta": {
+  "policy": "runs/dp_oracle_film_s0.pt",
+  "zsrc": "oracle_noise:0.1",
+  "adapter": null,
+  "stale": false,
+  "n": 100,
+  "seed": 777,
+  "params": 2395510
+ }
+}

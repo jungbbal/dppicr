@@ -1,0 +1,26 @@
+{
+ "jump": {
+  "n": 100,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 0.8015305229473142,
+  "final_err_median": 0.8059112766067587,
+  "final_speed_mean": 2.7000935763999725,
+  "collided": 1.0,
+  "side_left": 0.46,
+  "side_right": 0.54,
+  "t_adapt_steps_median": null,
+  "t_adapt_never_frac": 1.0,
+  "mhat_after_jump_mean": 0.9998425245285034,
+  "mhat_before_jump_mean": 1.0001524686813354
+ },
+ "_meta": {
+  "policy": "runs/dp_oracle_film_s1.pt",
+  "zsrc": "rma",
+  "adapter": "runs/rma_film_s1.pt",
+  "stale": true,
+  "n": 100,
+  "seed": 777,
+  "params": 2395510
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": {
+  "n": 100,
+  "success": 0.97,
+  "success_loose": 0.99,
+  "final_err_mean": 0.03783417419593528,
+  "final_err_median": 0.017587398980886057,
+  "final_speed_mean": 0.040863017934768694,
+  "collided": 0.01,
+  "side_left": 0.42,
+  "side_right": 0.57,
+  "mhat": {
+   "spearman": 0.9999999999999999,
+   "slope": 1.0,
+   "icpt": -2.4167630119364958e-09,
+   "mae": 7.212162245195941e-08
+  }
+ },
+ "ood": {
+  "n": 100,
+  "success": 0.27,
+  "success_loose": 0.36,
+  "final_err_mean": 0.5140549561275864,
+  "final_err_median": 0.3665426115976338,
+  "final_speed_mean": 0.6856631394643767,
+  "collided": 0.29,
+  "side_left": 0.39,
+  "side_right": 0.34,
+  "by_bin": {
+   "2.0-2.5": {
+    "success": 0.75,
+    "final_err": 0.14084482858579278,
+    "collided": 0.0625
+   },
+   "2.5-3.0": {
+    "success": 0.1111111111111111,
+    "final_err": 0.4641903324976745,
+    "collided": 0.2222222222222222
+   },
+   "3.0-3.5": {
+    "success": 0.0,
+    "final_err": 0.770578492856058,
+    "collided": 0.4
+   },
+   "3.5-4.0": {
+    "success": 0.0,
+    "final_err": 0.9025596315930904,
+    "collided": 0.6190476190476191
+   }
+  },
+  "mhat": {
+   "spearman": 0.9999999999999999,
+   "slope": 1.0,
+   "icpt": -6.54044569614598e-08,
+   "mae": 1.4305115314527939e-07
+  }
+ },
+ "_meta": {
+  "policy": "runs/dp_oracle_film_g5d_s0.pt",
+  "zsrc": "oracle",
+  "adapter": null,
+  "stale": false,
+  "n": 100,
+  "seed": 777,
+  "params": 2395510
+ }
+}

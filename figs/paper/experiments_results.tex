@@ -1,0 +1,105 @@
+% ======================================================================
+% Sections 4-5 (Experiments, Results), SHORT version for the 4-page limit.
+% Drop-in: \input{experiments_results} after the Method section.
+% Needs amsmath, booktabs, graphicx. Figures next to the main .tex: fig_paths_course.pdf, fig_success_pca_course.pdf
+% Every number is read off results/eval_*.json by paper_figs.py (figs/paper/README.md).
+% Long version with three footnotes and the extended discussion:
+% experiments_results_long.tex
+% ======================================================================
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Setup.}
+A planar point mass must come to rest at \((0,2)\,\mathrm{m}\) from near \((0,0)\) while avoiding a
+disc of radius \(0.3\,\mathrm{m}\) at \((0,1)\,\mathrm{m}\) (\(\Delta t=0.05\,\mathrm{s}\), 100
+policy steps after 12 warm-up steps that fill the first context window). An episode succeeds if the
+final position error is below \(0.1\,\mathrm{m}\), the final speed below \(0.1\,\mathrm{m/s}\), and
+the obstacle is never touched; an episode that touches it is frozen there and counted as a
+collision. Policies imitate 1{,}000 demonstrations of a true-mass MPC expert with
+\(m\sim\mathcal{U}[0.5,2]\,\mathrm{kg}\) and both avoidance routes. We evaluate fixed masses in
+range and in \((2,4]\,\mathrm{kg}\) (\emph{unseen}), 100 episodes per seed and condition with
+identical episode seeds across methods, and report mean \(\pm\) standard deviation over three
+training seeds.
+
+\paragraph{Compared contexts.}
+All policies share the diffusion policy of Sec.~\ref{sec:diffusion-policy} and differ only in the
+FiLM-injected context: \emph{No context}; \emph{Oracle}, the true mass through a learned embedding
+(upper bound); \emph{RMA}, the RMA history encoder trained to regress the mass on the same
+excitation data as PICR, then frozen and deployed exactly like PICR (RMA's own privileged-policy
+plus adapter-swap deployment reaches only \(17\%\) success in range, so we use this fair protocol);
+and \emph{PICR (ours)}, the frozen FiLM-DeLaN encoder of Sec.~\ref{sec:context-learning}. Its
+InfoNCE term was dropped by a rule fixed before any unseen-mass result was seen, the lower in-range
+rollout validation error (\(0.82\) vs.\ \(1.20\,\mathrm{cm}\)); with the term, the latent folds back
+above \(2\,\mathrm{kg}\) and unseen-mass success is \(1\%\). A state-only diffusion policy keeps
+both avoidance routes (\(45\%\)/\(48\%\)), whereas MSE behaviour cloning averages them and collides
+in \(92\%\) of episodes.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Closed-loop performance in percent, 100 episodes \(\times\) 3 seeds, mean \(\pm\) std; every
+  context is FiLM-injected. In-range collisions are zero for every context except \emph{No context}
+  (\(43\%\)).}
+  \label{tab:main}
+  \begin{tabular}{@{}l ccc@{}}
+    \toprule
+    context & success, in range & success, unseen & collision, unseen \\
+    \midrule
+    No context            & \(0\pm0\)   & \(0\pm0\)            & \(20\pm2\)  \\
+    Oracle (true mass)    & \(100\pm0\) & \(46\pm14\)          & \(6\pm4\)   \\
+    RMA (regressed \(z\)) & \(98\pm2\)  & \(23\pm11\)          & \(10\pm9\)  \\
+    PICR (ours)           & \(98\pm2\)  & \(\mathbf{35\pm9}\)  & \(27\pm13\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_paths_course.pdf}
+  \caption{Unseen-mass (2--4 kg) trajectories, the first 40 evaluation episodes of seed 0 in every
+  panel: green reached the goal; grey missed it (dot: stopping point); red hit the obstacle
+  (\(\times\): impact). The number in each panel and the bar beneath it give the pooled three-seed
+  outcome over all 300 unseen-mass episodes (reached \(|\) missed \(|\) hit, \%).}
+  \label{fig:main}
+\end{figure}
+
+\paragraph{Unseen masses.}
+In range both inferred contexts match the oracle (\(98\%\)); without context the policy keeps both
+routes but mis-compensates gravity and never succeeds (Table~\ref{tab:main}). On unseen masses PICR
+reaches the goal in \(35\pm9\%\) of episodes against \(23\pm11\%\) for the regressed context, with
+the same ordering in every seed (\(45/37/24\) vs.\ \(39/16/15\%\)); the oracle ceiling is
+\(46\pm14\%\). The gap sits just above the training range (\(91\) vs.\ \(62\%\) at
+\(2\)--\(2.5\,\mathrm{kg}\), \(23\) vs.\ \(10\%\) at \(2.5\)--\(3\,\mathrm{kg}\),
+Fig.~\ref{fig:gap}a); above \(3\,\mathrm{kg}\) every context including the oracle is near
+zero, a limit of the policy's force extrapolation rather than of the context. The two contexts fail
+differently (Fig.~\ref{fig:main}): PICR keeps the in-range trajectory shape and fails by
+impact (\(27\%\) hit, \(38\%\) missed), whereas the regressed context under-compensates and stops
+short of the goal (\(10\%\) hit, \(67\%\) missed). With three seeds the difference is consistent in
+sign but not statistically significant (paired \(t\)-test, \(p=0.12\)).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_success_pca_course.pdf}
+  \caption{(a) Reached-goal rate inside the training range and in four unseen-mass bins; three-seed
+  means (standard deviations in Table~\ref{tab:main}). (b) First principal component of the context,
+  fitted on in-range rollouts (grey) and applied to unseen-mass rollouts (coloured); seed 0,
+  pre-collision steps, \(y\) in in-range standard deviations. Both contexts keep the mass ordering
+  beyond the training range; PICR is \(2.4\times\) steadier within an episode.}
+  \label{fig:gap}
+\end{figure}
+
+\paragraph{Why it helps.}
+Both contexts carry the same mass information beyond the training range (Spearman \(1.00\) vs.\
+\(0.99\) along the in-range principal axis, Fig.~\ref{fig:gap}b; implied-mass error
+\(0.08\,\mathrm{kg}\) for both), so the gap is not one of estimation accuracy. They differ in
+steadiness: within an episode the PICR context fluctuates \(2.4\times\) less along the mass axis
+(\(0.04\) vs.\ \(0.10\) in-range standard deviations; \(0.03\) vs.\ \(0.04\,\mathrm{kg}\) in
+implied mass). Because the diffusion policy is conditioned on \(z_t\) at every denoising step, a
+noisier context perturbs the whole predicted force sequence; we hypothesise that the
+physics-constrained decoder filters window noise that a free regressor passes through, which lets
+the policy keep its in-range behaviour further outside the training range. This is an observation
+consistent with the closed-loop gap, not a causal test.

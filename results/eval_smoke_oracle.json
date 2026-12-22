@@ -1,0 +1,43 @@
+{
+ "id": {
+  "n": 20,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 70.14294954364348,
+  "final_err_median": 61.04468436620142,
+  "final_speed_mean": 20.4234492851322,
+  "collided": 0.0,
+  "side_left": 0.2,
+  "side_right": 0.05,
+  "mhat": {
+   "spearman": 1.0,
+   "slope": 1.0000001192092896,
+   "icpt": -1.0358808566479638e-07,
+   "mae": 7.450580596923828e-08
+  }
+ },
+ "jump": {
+  "n": 20,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 90.73184568139021,
+  "final_err_median": 83.96957290385087,
+  "final_speed_mean": 31.295418937968634,
+  "collided": 0.05,
+  "side_left": 0.2,
+  "side_right": 0.05,
+  "t_adapt_steps_median": 0.0,
+  "t_adapt_never_frac": 0.0,
+  "mhat_after_jump_mean": 3.0,
+  "mhat_before_jump_mean": 1.0
+ },
+ "_meta": {
+  "policy": "runs/dp_oracle_film_smoke_s0.pt",
+  "zsrc": "oracle",
+  "adapter": null,
+  "stale": false,
+  "n": 20,
+  "seed": 777,
+  "params": 2395510
+ }
+}

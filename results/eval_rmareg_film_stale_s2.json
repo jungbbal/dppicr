@@ -1,0 +1,26 @@
+{
+ "jump": {
+  "n": 100,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 0.8050778285989074,
+  "final_err_median": 0.8005841322058183,
+  "final_speed_mean": 2.722299491085483,
+  "collided": 1.0,
+  "side_left": 0.43,
+  "side_right": 0.56,
+  "t_adapt_steps_median": null,
+  "t_adapt_never_frac": 1.0,
+  "mhat_after_jump_mean": 1.2310891151428223,
+  "mhat_before_jump_mean": 0.9997215867042542
+ },
+ "_meta": {
+  "policy": "runs/dp_rmareg_film_s2.pt",
+  "zsrc": "rmareg",
+  "adapter": null,
+  "stale": true,
+  "n": 100,
+  "seed": 777,
+  "params": 2395122
+ }
+}

@@ -1,0 +1,10 @@
+% Results paragraph for the course report (numbers filled in by paper_figs.py from the evaluation JSON).
+\paragraph{Results.}
+Table~\ref{tab:main} and Fig.~\ref{fig:ood} report closed-loop performance over 100 episodes $\times$ 3 seeds.
+Without context the diffusion policy never reaches the goal (0\,\% in range), confirming that the payload mass must be inferred.
+In range, both inferred contexts match the true-mass oracle (RMA $98 \pm 2$\,\%, PICR $98 \pm 2$\,\%, oracle $100 \pm 0$\,\%).
+On unseen masses (2--4 kg) the physics-grounded PICR context reaches $35 \pm 9$\,\% success against $23 \pm 11$\,\% for the RMA-style regressed context, with the same ordering in all three seeds (PICR 45/37/24 vs.\ RMA 39/16/15\,\%); the oracle ceiling is $46 \pm 14$\,\%.
+PICR fails mostly by collision ($27 \pm 13$\,\% vs.\ $10 \pm 9$\,\%), i.e.\ it keeps the in-range, aggressive trajectory shape beyond the training range, whereas the regressed context fails by stopping short of the goal.
+Above 3 kg every context, including the oracle, is close to 0\,\%, so the remaining gap is a limitation of the policy's extrapolation, not of the context.
+With three seeds the PICR--RMA difference is consistent in sign but not statistically significant (paired $t$-test $p = 0.12$).
+\emph{Configuration note.} The PICR encoder used here is trained with the dynamics-rollout loss only: the contrastive (InfoNCE) term of the original method was dropped by a pre-registered in-range validation criterion (8-step rollout error 0.82 vs.\ 1.20 cm), decided before any unseen-mass result was seen. With the InfoNCE term the latent folds back above 2 kg and unseen-mass success drops to 1\,\%. All rows inject the context through FiLM; the RMA row uses a frozen regressor trained on the same excitation data as PICR, since RMA's own privileged-policy + adapter deployment reaches only 17\,\% in range (appendix).

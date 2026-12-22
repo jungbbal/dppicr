@@ -1,0 +1,12 @@
+{
+ "n": 1000,
+ "success": 1.0,
+ "success_loose": 1.0,
+ "final_err_mean": 9.752788275995989e-05,
+ "final_err_median": 0.00010136441202489471,
+ "collided": 0.0,
+ "side_left": 0.497,
+ "side_match": 1.0,
+ "fails": 0,
+ "u_sat": 0.0010535714285714285
+}

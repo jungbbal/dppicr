@@ -1,0 +1,22 @@
+{
+ "id": {
+  "n": 100,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 100.52777646799471,
+  "final_err_median": 96.17203501976515,
+  "final_speed_mean": 57.12805848646153,
+  "collided": 0.98,
+  "side_left": 0.31,
+  "side_right": 0.69
+ },
+ "_meta": {
+  "policy": "runs/bc_none_na_g5_s0.pt",
+  "zsrc": "none",
+  "adapter": null,
+  "stale": false,
+  "n": 100,
+  "seed": 777,
+  "params": 546336
+ }
+}

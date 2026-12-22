@@ -1,0 +1,26 @@
+{
+ "jump": {
+  "n": 100,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 0.7957297309998527,
+  "final_err_median": 0.8122925870606661,
+  "final_speed_mean": 2.6861474963544185,
+  "collided": 1.0,
+  "side_left": 0.51,
+  "side_right": 0.49,
+  "t_adapt_steps_median": null,
+  "t_adapt_never_frac": 1.0,
+  "mhat_after_jump_mean": 1.2368675470352173,
+  "mhat_before_jump_mean": 1.0006014108657837
+ },
+ "_meta": {
+  "policy": "runs/dp_picr_film_s2.pt",
+  "zsrc": "picr",
+  "adapter": null,
+  "stale": true,
+  "n": 100,
+  "seed": 777,
+  "params": 2395122
+ }
+}

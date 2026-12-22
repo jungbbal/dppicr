@@ -1,0 +1,26 @@
+{
+ "jump": {
+  "n": 100,
+  "success": 0.0,
+  "success_loose": 0.0,
+  "final_err_mean": 0.7990522857018848,
+  "final_err_median": 0.8086395787633889,
+  "final_speed_mean": 2.6878000804674076,
+  "collided": 1.0,
+  "side_left": 0.49,
+  "side_right": 0.51,
+  "t_adapt_steps_median": null,
+  "t_adapt_never_frac": 1.0,
+  "mhat_after_jump_mean": 1.2531555891036987,
+  "mhat_before_jump_mean": 1.0006552934646606
+ },
+ "_meta": {
+  "policy": "runs/dp_picr_film_nonce_s1.pt",
+  "zsrc": "picr",
+  "adapter": null,
+  "stale": true,
+  "n": 100,
+  "seed": 777,
+  "params": 2395122
+ }
+}
